@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DANTECH ELECTRICALS • Quality Electrical Supplies (dantech.co.ke)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* Theme Design Tokens */
+    :root {
+      --navy: #0a2540;
+      --navy-dark: #06132b;
+      --gold: #d97706;
+      --yellow: #fbbf24;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --ok: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 104px; /* Space for sticky quote bar */
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* Header */
+    .site-header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+      color: #fff;
+      padding: 20px 0 24px;
+      border-bottom: 4px solid var(--gold);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .brand .tagline {
+      font-size: 13px;
+      color: var(--yellow);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      font-size: 13px;
+    }
+
+    .header-contact .phones {
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .header-contact a {
+      color: var(--yellow);
+      text-decoration: none;
+    }
+
+    .header-contact a:hover {
+      text-decoration: underline;
+    }
+
+    .pochi-pill-top {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.45);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .pochi-pill-top:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Top Role Navigation */
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--gold);
+      border-color: var(--yellow);
+      color: #fff;
+    }
+
+    /* Role-Based Service & Shop Dashboard */
+    .role-dashboard {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin: 20px 0 18px;
+      box-shadow: 0 6px 20px rgba(10, 37, 64, 0.06);
+    }
+
+    .dashboard-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .dashboard-head h2 {
+      font-size: clamp(18px, 2.8vw, 22px);
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .dashboard-head p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .role-card {
+      text-align: left;
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .role-card:hover {
+      border-color: var(--navy);
+      background: #f1f5f9;
+      transform: translateY(-2px);
+    }
+
+    .role-card.active {
+      background: linear-gradient(135deg, var(--navy) 0%, #103257 100%);
+      border-color: var(--gold);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(10, 37, 64, 0.18);
+    }
+
+    .role-card .role-tag {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gold);
+    }
+
+    .role-card.active .role-tag {
+      color: var(--yellow);
+    }
+
+    .role-card .role-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .role-card.active .role-title {
+      color: #fff;
+    }
+
+    .role-card .role-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .role-card.active .role-desc {
+      color: #e2e8f0;
+    }
+
+    .role-panel {
+      display: none;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 16px;
+      animation: fadeRole 0.18s ease;
+    }
+
+    .role-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeRole {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .role-panel h3 {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .role-panel .panel-sub {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .quick-action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .service-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .service-form-grid .full {
+      grid-column: 1 / -1;
+    }
+
+    .service-toast {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      margin-top: 8px;
+      min-height: 16px;
+    }
+
+    /* Stats Bar */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin: 20px 0 18px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.04);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .stat-value.in {
+      color: var(--ok);
+    }
+
+    .stat-value.out {
+      color: var(--danger);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.04);
+    }
+
+    .control-input,
+    .control-select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background-color: #fff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .control-input:focus,
+    .control-select:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.12);
+    }
+
+    /* Category Chips */
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip:hover {
+      border-color: var(--navy);
+      background: #f1f5f9;
+    }
+
+    .chip.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    /* Catalog Grid */
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .item-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(10, 37, 64, 0.04);
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+    }
+
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .item-cat {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stock-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .in-stock {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .low-stock {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .out-stock {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    .item-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .item-meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy);
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-box input[type="number"] {
+      width: 58px;
+      padding: 6px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    .btn-navy:hover {
+      background: #103257;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-gold:hover {
+      background: #b45309;
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid #cbd5e1;
+    }
+
+    .btn-outline:hover {
+      background: #f1f5f9;
+    }
+
+    /* Sticky Bottom Quote Bar */
+    .quote-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 760px;
+      background: var(--navy);
+      color: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 36px rgba(6, 19, 43, 0.35);
+      z-index: 50;
+    }
+
+    .quote-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Checkout Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(6, 19, 43, 0.72);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #fff;
+      color: var(--text);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border: 2px solid var(--navy);
+      box-shadow: 0 24px 60px rgba(6, 19, 43, 0.4);
+      padding: 22px;
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .modal-head h3 {
+      color: var(--navy);
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .close-btn {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--navy);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .basket-list {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background: var(--bg);
+      margin-bottom: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .basket-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed #cbd5e1;
+      padding-bottom: 6px;
+    }
+
+    .basket-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .pochi-panel {
+      background: #f0fdf4;
+      border: 1.5px solid #16a34a;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .pochi-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .steps-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #451a03;
+      margin-bottom: 14px;
+    }
+
+    .steps-box ol {
+      padding-left: 18px;
+      display: grid;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    .toast-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ok);
+      min-height: 18px;
+      margin-top: 6px;
+    }
+
+    .disclaimer-note {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--bg);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--navy);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 720px) {
+      .header-contact {
+        align-items: flex-start;
+      }
+
+      .controls-bar {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-bar {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .stat-card {
+        padding: 10px;
+      }
+
+      .quote-bar {
+        padding: 10px 12px;
+      }
+
+      .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .service-form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .role-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <div class="brand">
+          <h1>DANTECH ELECTRICALS</h1>
+          <div class="tagline">Quality Electrical Supplies &bull; dantech.co.ke</div>
+        </div>
+        <div class="header-contact">
+          <div class="phones">
+            Call/WhatsApp: <a href="tel:0115017299">0115 017 299</a> / <a href="tel:0762703207">0762 703 207</a>
+          </div>
+          <div class="phones">
+            Email: <a href="mailto:danielmutua909@gmail.com">danielmutua909@gmail.com</a>
+          </div>
+          <button class="pochi-pill-top" type="button" onclick="copyPochi()">
+            <span>M-Pesa Pochi: 0115017299</span>
+            <span style="color:var(--yellow);">Copy</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Top Role Navigation -->
+      <nav class="header-nav" aria-label="Quick service navigation">
+        <button class="nav-pill active" type="button" data-role-target="buy" onclick="selectRole('buy', true)">Buy Materials</button>
+        <button class="nav-pill" type="button" data-role-target="repair" onclick="selectRole('repair', true)">Repair &amp; Fault Finding</button>
+        <button class="nav-pill" type="button" data-role-target="wiring" onclick="selectRole('wiring', true)">New Wiring &amp; Install</button>
+        <button class="nav-pill" type="button" data-role-target="bulk" onclick="selectRole('bulk', true)">Quick Quote / Bulk</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Role-Based Service & Shop Dashboard -->
+    <section class="role-dashboard" id="roleDashboard" aria-label="Service and shop role dashboard">
+      <div class="dashboard-head">
+        <div>
+          <h2>How Can We Help You Today?</h2>
+          <p>Choose your role or service need below — DANTECH ELECTRICALS (dantech.co.ke)</p>
+        </div>
+        <div style="font-size:12px;font-weight:700;color:var(--navy);">
+          Pochi: 0115017299 &bull; 0115 017 299 / 0762 703 207
+        </div>
+      </div>
+
+      <div class="role-grid">
+        <button class="role-card active" type="button" data-role-card="buy" onclick="selectRole('buy', false)">
+          <span class="role-tag">DIY / Contractors</span>
+          <span class="role-title">Buy Materials</span>
+          <span class="role-desc">Browse electrical supplies with quick category filters and search.</span>
+        </button>
+
+        <button class="role-card" type="button" data-role-card="repair" onclick="selectRole('repair', false)">
+          <span class="role-tag">Urgent / Home / Office</span>
+          <span class="role-title">Electrical Repair &amp; Fault Finding</span>
+          <span class="role-desc">Tripping breakers, dead sockets, lighting faults, or appliance issues.</span>
+        </button>
+
+        <button class="role-card" type="button" data-role-card="wiring" onclick="selectRole('wiring', false)">
+          <span class="role-tag">Projects &amp; Upgrades</span>
+          <span class="role-title">New Wiring &amp; Installation</span>
+          <span class="role-desc">House/shop wiring, CCU upgrades, floodlights, LED fittings &amp; conduit.</span>
+        </button>
+
+        <button class="role-card" type="button" data-role-card="bulk" onclick="selectRole('bulk', false)">
+          <span class="role-tag">Fast Checkout</span>
+          <span class="role-title">Quick Quote / Bulk Order</span>
+          <span class="role-desc">Jump to cables, MCBs, CCUs &amp; conduits or open Pochi Checkout.</span>
+        </button>
+      </div>
+
+      <!-- Panel 1: Buy Materials -->
+      <div class="role-panel active" id="role-panel-buy">
+        <h3>Shop the Electrical Catalog</h3>
+        <p class="panel-sub">Filter by category below or scroll straight to products and prices.</p>
+        <div class="quick-action-row">
+          <button class="btn btn-navy" type="button" onclick="jumpToCatalog('All')">Browse All Items</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Cables & Conduit')">Cables &amp; Conduit</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Switchgear & Protection')">Switchgear &amp; MCBs</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Lighting')">Lighting &amp; LEDs</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Sockets, Extensions & Heating')">Sockets &amp; Switches</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Tools & Hardware')">Tools &amp; Hardware</button>
+        </div>
+      </div>
+
+      <!-- Panel 2: Repair & Fault Finding -->
+      <div class="role-panel" id="role-panel-repair">
+        <h3>Request Electrical Repair &amp; Fault Finding</h3>
+        <p class="panel-sub">Describe the fault and send a pre-filled dispatch request straight to WhatsApp (0115 017 299).</p>
+        <div class="service-form-grid">
+          <div>
+            <label class="field-label" for="repairIssue">Issue Type</label>
+            <select class="control-select" id="repairIssue">
+              <option value="Tripping Breaker / MCB">Tripping Breaker / MCB</option>
+              <option value="Dead Socket / Power Loss">Dead Socket / Power Loss</option>
+              <option value="Lighting / Switch Fault">Lighting / Switch Fault</option>
+              <option value="Water Heater / Appliance Fault">Water Heater / Appliance Fault</option>
+              <option value="Burning Smell / Loose Connection">Burning Smell / Loose Connection</option>
+              <option value="Other Electrical Fault">Other Electrical Fault</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="repairUrgency">Urgency</label>
+            <select class="control-select" id="repairUrgency">
+              <option value="Urgent (Today)">Urgent (Today)</option>
+              <option value="Within 24 Hours">Within 24 Hours</option>
+              <option value="Scheduled / Flexible">Scheduled / Flexible</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="repairLocation">Location / Area</label>
+            <input class="control-input" id="repairLocation" type="text" placeholder="e.g. Westlands, Nairobi" />
+          </div>
+          <div>
+            <label class="field-label" for="repairContact">Your Name / Phone</label>
+            <input class="control-input" id="repairContact" type="text" placeholder="e.g. Jane • 0712 345 678" />
+          </div>
+          <div class="full">
+            <label class="field-label" for="repairNotes">Brief Details (Optional)</label>
+            <input class="control-input" id="repairNotes" type="text" placeholder="e.g. Kitchen socket trips the 32A breaker when switched on" />
+          </div>
+        </div>
+        <div class="quick-action-row">
+          <button class="btn btn-gold" type="button" onclick="sendRepairWhatsApp()">Send Repair Request via WhatsApp</button>
+          <a class="btn btn-outline" href="tel:0115017299">Call 0115 017 299</a>
+          <a class="btn btn-outline" href="tel:0762703207">Call 0762 703 207</a>
+        </div>
+        <div class="service-toast" id="repairToast"></div>
+      </div>
+
+      <!-- Panel 3: New Wiring & Installation -->
+      <div class="role-panel" id="role-panel-wiring">
+        <h3>Request New Wiring &amp; Installation</h3>
+        <p class="panel-sub">Share your project scope and estimated size to receive a tailored quote and materials list on WhatsApp.</p>
+        <div class="service-form-grid">
+          <div>
+            <label class="field-label" for="wiringType">Project Type</label>
+            <select class="control-select" id="wiringType">
+              <option value="House / Apartment Wiring">House / Apartment Wiring</option>
+              <option value="Shop / Office Wiring">Shop / Office Wiring</option>
+              <option value="Consumer Unit (CCU) Upgrade">Consumer Unit (CCU) Upgrade</option>
+              <option value="Floodlights & LED Fittings">Floodlights &amp; LED Fittings</option>
+              <option value="PVC Conduit & Trunking Run">PVC Conduit &amp; Trunking Run</option>
+            </select>
+          </div>
+          <div>
+            <label class="field-label" for="wiringSize">Estimated Size (Rooms / Meters)</label>
+            <input class="control-input" id="wiringSize" type="text" placeholder="e.g. 2-bedroom or 100m cable run" />
+          </div>
+          <div>
+            <label class="field-label" for="wiringLocation">Project Location</label>
+            <input class="control-input" id="wiringLocation" type="text" placeholder="e.g. Nairobi / Westlands" />
+          </div>
+          <div>
+            <label class="field-label" for="wiringContact">Your Name / Phone</label>
+            <input class="control-input" id="wiringContact" type="text" placeholder="e.g. David • 0722 000 111" />
+          </div>
+          <div class="full">
+            <label class="field-label" for="wiringNotes">Extra Notes / Materials Needed</label>
+            <input class="control-input" id="wiringNotes" type="text" placeholder="e.g. Include 1.5mm/2.5mm cables, 4-6 CCU, and 20mm conduit" />
+          </div>
+        </div>
+        <div class="quick-action-row">
+          <button class="btn btn-navy" type="button" onclick="sendWiringWhatsApp()">Send Wiring Request via WhatsApp</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToCatalog('Cables & Conduit', 'all')">Preview Cables &amp; Conduit</button>
+        </div>
+        <div class="service-toast" id="wiringToast"></div>
+      </div>
+
+      <!-- Panel 4: Quick Quote / Bulk Order -->
+      <div class="role-panel" id="role-panel-bulk">
+        <h3>Contractor Quick Quote &amp; Bulk Order</h3>
+        <p class="panel-sub">Jump directly to high-demand bulk items or submit your basket via Guided Pochi Checkout (0115017299).</p>
+        <div class="quick-action-row">
+          <button class="btn btn-gold" type="button" onclick="openCheckoutModal()">Open Guided Pochi Checkout</button>
+          <button class="btn btn-navy" type="button" onclick="jumpToBulkSearch('cable')">1.5mm / 2.5mm Cables</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToBulkSearch('MCB')">MCBs &amp; Isolators</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToBulkSearch('CCU')">Consumer Units (CCU)</button>
+          <button class="btn btn-outline" type="button" onclick="jumpToBulkSearch('conduit')">Conduit Pipes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls Bar -->
+    <section class="controls-bar" aria-label="Search and filter controls">
+      <input
+        class="control-input"
+        id="searchInput"
+        type="search"
+        placeholder="Search cables, switches, bulbs, tools..."
+        aria-label="Search inventory"
+      />
+      <select class="control-select" id="sortSelect" aria-label="Sort inventory">
+        <option value="id">Sort: Default ID</option>
+        <option value="price-asc">Price: Low &rarr; High</option>
+        <option value="price-desc">Price: High &rarr; Low</option>
+        <option value="name">Name: A &rarr; Z</option>
+      </select>
+    </section>
+
+    <!-- Category Chips -->
+    <nav class="chips-wrap" id="categoryChips" aria-label="Product categories"></nav>
+
+    <!-- Catalog Grid -->
+    <section class="catalog-grid" id="catalogGrid" aria-label="Product catalog"></section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <strong>DANTECH ELECTRICALS</strong> &bull; dantech.co.ke<br />
+      M-Pesa Pochi la Biashara: <strong>0115017299</strong> &bull; Call/WhatsApp: 0115 017 299 / 0762 703 207 &bull; <a href="mailto:danielmutua909@gmail.com">danielmutua909@gmail.com</a>
+    </div>
+  </footer>
+
+  <!-- Sticky Quote Bar -->
+  <div class="quote-bar" id="quoteBar">
+    <div>
+      <div style="font-size:12px;color:var(--yellow);font-weight:700;">Quote Builder &bull; Pochi 0115017299</div>
+      <div style="font-size:14px;font-weight:800;"><span id="quoteCount">0</span> items &bull; KES <span id="quoteTotal">0</span></div>
+    </div>
+    <div class="quote-bar-actions">
+      <button class="btn btn-gold" type="button" onclick="openCheckoutModal()">Checkout / Pay</button>
+      <button class="btn btn-outline" style="padding:8px 10px;font-size:12px;" type="button" onclick="clearQuote()">Clear</button>
+    </div>
+  </div>
+
+  <!-- Guided Pochi la Biashara Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="checkoutTitle">Guided Pochi Checkout</h3>
+        <button class="close-btn" type="button" aria-label="Close checkout" onclick="closeCheckoutModal()">&times;</button>
+      </div>
+
+      <!-- (1) Itemized basket & exact KES total -->
+      <div class="field-label">1. Itemized Basket &amp; Exact Total</div>
+      <div class="basket-list" id="checkoutBasket"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:17px;font-weight:900;color:var(--navy);margin-bottom:14px;">
+        <span>Exact Amount to Pay</span>
+        <span id="checkoutTotalText">KES 0</span>
+      </div>
+
+      <!-- (2) M-Pesa Pochi la Biashara & one-click copy buttons -->
+      <div class="pochi-panel">
+        <div style="font-size:14px;font-weight:900;color:#14532d;">2. M-Pesa Pochi la Biashara: 0115017299</div>
+        <div style="font-size:12px;color:#166534;margin-top:2px;">DANTECH ELECTRICALS &bull; Call/WhatsApp: 0115 017 299 / 0762 703 207</div>
+        <div class="pochi-actions">
+          <button class="btn btn-navy" style="padding:8px 12px;font-size:12px;" type="button" onclick="copyTextValue('0115017299', 'Pochi number 0115017299 copied.')">Copy Pochi</button>
+          <button class="btn btn-gold" style="padding:8px 12px;font-size:12px;" type="button" onclick="copyCheckoutAmount()">Copy Amount</button>
+          <a class="btn btn-outline" style="padding:8px 12px;font-size:12px;" href="tel:0115017299">Call / Dialer Fallback</a>
+        </div>
+        <div class="toast-note" id="checkoutToast"></div>
+      </div>
+
+      <!-- (3) Step-by-step phone instructions -->
+      <div class="steps-box">
+        <strong>3. How to Pay on Your Phone</strong>
+        <ol>
+          <li>Open <strong>M-PESA</strong> on your phone and select <strong>Lipa na M-PESA</strong> &rarr; <strong>Pochi la Biashara</strong>.</li>
+          <li>Enter phone/Pochi number <strong>0115017299</strong>.</li>
+          <li>Enter the exact total shown above and confirm with your M-PESA PIN.</li>
+          <li>Paste the M-Pesa confirmation code below and send your order on WhatsApp.</li>
+        </ol>
+      </div>
+
+      <!-- (4) Optional M-Pesa transaction code input -->
+      <div style="margin-bottom:14px;">
+        <label class="field-label" for="mpesaCodeInput">4. M-Pesa Transaction Code (Optional)</label>
+        <input class="text-input" id="mpesaCodeInput" type="text" maxlength="20" placeholder="e.g. TLM4K8P2QR" />
+      </div>
+
+      <!-- Browser / STK Push limitation note -->
+      <div class="disclaimer-note">
+        <strong>Note on Automatic PIN Prompts:</strong> Static websites and mobile browsers cannot trigger an automatic M-Pesa PIN/STK push directly to <strong>Pochi la Biashara (0115017299)</strong> without a backend Daraja integration.
+      </div>
+
+      <!-- (5) Send Order & Payment Proof via WhatsApp -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;">
+        <button class="btn btn-outline" type="button" onclick="closeCheckoutModal()">Back to Shop</button>
+        <button class="btn btn-navy" type="button" onclick="sendOrderAndProofWhatsApp()">Send Order &amp; Payment Proof via WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Full 91-item inventory dataset
+    const INVENTORY = [
+      {"id": 1, "name": "Aerial Bag (TV Aerial)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 2, "price": 450, "notes": "2500+decoder"},
+      {"id": 2, "name": "Aerial Cable (Coaxial Roll)", "category": "Cables & Conduit", "unit": "Meter", "stock": 100, "price": 5, "notes": "Converted from 1 Roll (100m est.)"},
+      {"id": 3, "name": "1.5mm Electrical Cable (Matsar)", "category": "Cables & Conduit", "unit": "Meter", "stock": 163, "price": 40, "notes": "Converted from 2 Rolls (100m/roll est.); KES 40/m rate"},
+      {"id": 4, "name": "2.5mm Electrical Cable", "category": "Cables & Conduit", "unit": "Meter", "stock": 0, "price": 80, "notes": "Converted from 1 Roll (100m est.); KES 80/m rate"},
+      {"id": 5, "name": "Gypsum Screws 1\" (Box)", "category": "Tools & Hardware", "unit": "Box", "stock": 5, "price": 100, "notes": ""},
+      {"id": 6, "name": "Combination Pliers (Small)", "category": "Tools & Hardware", "unit": "Pc", "stock": 5, "price": 350, "notes": "350"},
+      {"id": 7, "name": "Combination Pliers (Big)", "category": "Tools & Hardware", "unit": "Pc", "stock": 5, "price": 450, "notes": "450"},
+      {"id": 8, "name": "20mm PVC Bending Spring", "category": "Cables & Conduit", "unit": "Pc", "stock": 3, "price": 200, "notes": ""},
+      {"id": 9, "name": "Steel Fish Tape", "category": "Tools & Hardware", "unit": "Pc", "stock": 3, "price": 200, "notes": ""},
+      {"id": 10, "name": "Digital Multimeter (Big)", "category": "Tools & Hardware", "unit": "Pc", "stock": 2, "price": 1000, "notes": "1000"},
+      {"id": 11, "name": "2-in-1 Screwdriver", "category": "Tools & Hardware", "unit": "Pc", "stock": 5, "price": 100, "notes": ""},
+      {"id": 12, "name": "Insulating Star", "category": "Accessories", "unit": "Pc", "stock": 5, "price": 120, "notes": ""},
+      {"id": 13, "name": "Packing Tape", "category": "Tools & Hardware", "unit": "Roll", "stock": 1, "price": 200, "notes": ""},
+      {"id": 14, "name": "5W LED Bulb (Yomy)", "category": "Lighting", "unit": "Pc", "stock": 10, "price": 100, "notes": "Receipt total preserved"},
+      {"id": 15, "name": "7W LED Bulb (Yomy)", "category": "Lighting", "unit": "Pc", "stock": 66, "price": 100, "notes": "Receipt total preserved"},
+      {"id": 16, "name": "30W LED Floodlight", "category": "Lighting", "unit": "Pc", "stock": 3, "price": 500, "notes": ""},
+      {"id": 17, "name": "50W LED Floodlight", "category": "Lighting", "unit": "Pc", "stock": 3, "price": 900, "notes": ""},
+      {"id": 18, "name": "Bulb Holder - Straight (Big)", "category": "Lighting", "unit": "Pc", "stock": 10, "price": 100, "notes": "100"},
+      {"id": 19, "name": "Bulb Holder - Angle (Big)", "category": "Lighting", "unit": "Pc", "stock": 10, "price": 100, "notes": "100"},
+      {"id": 20, "name": "Bulb Holder - Hanging (Small)", "category": "Lighting", "unit": "Pc", "stock": 10, "price": 50, "notes": "50"},
+      {"id": 21, "name": "Bulb Holder - Straight (Small)", "category": "Lighting", "unit": "Pc", "stock": 1, "price": 50, "notes": "50"},
+      {"id": 22, "name": "Bulb Holder - Angle (Small)", "category": "Lighting", "unit": "Pc", "stock": 8, "price": 50, "notes": "50"},
+      {"id": 23, "name": "AA Toceball", "category": "Tools & Hardware", "unit": "Pc", "stock": 1, "price": 400, "notes": ""},
+      {"id": 24, "name": "2ft LED Dustproof Fitting", "category": "Lighting", "unit": "Pc", "stock": 5, "price": 800, "notes": "800"},
+      {"id": 25, "name": "4ft LED Dustproof Fitting", "category": "Lighting", "unit": "Pc", "stock": 5, "price": 1200, "notes": "1400"},
+      {"id": 26, "name": "Cable ties 5 x 150", "category": "Cables & Conduit", "unit": "Pc", "stock": 5, "price": 120, "notes": ""},
+      {"id": 27, "name": "Cable ties 5 x 200", "category": "Cables & Conduit", "unit": "Pc", "stock": 5, "price": 180, "notes": ""},
+      {"id": 28, "name": "Cable ties 5 x 250", "category": "Cables & Conduit", "unit": "Pc", "stock": 5, "price": 200, "notes": ""},
+      {"id": 29, "name": "Cable ties 5 x 300", "category": "Cables & Conduit", "unit": "Pc", "stock": 5, "price": 220, "notes": ""},
+      {"id": 30, "name": "LED Bulkhead 16W Oval 18W", "category": "Lighting", "unit": "Pc", "stock": 6, "price": 350, "notes": ""},
+      {"id": 31, "name": "Copper Earth Rod (Small)", "category": "Cables & Conduit", "unit": "Pc", "stock": 6, "price": 180, "notes": ""},
+      {"id": 32, "name": "2-4CCU", "category": "Switchgear & Protection", "unit": "Pc", "stock": 3, "price": 450, "notes": "450"},
+      {"id": 33, "name": "4-6 CCU", "category": "Switchgear & Protection", "unit": "Pc", "stock": 3, "price": 600, "notes": "600"},
+      {"id": 34, "name": "Phone Charger Cable", "category": "Accessories", "unit": "Pc", "stock": 10, "price": 100, "notes": ""},
+      {"id": 35, "name": "Type-C Charger Cable", "category": "Accessories", "unit": "Pc", "stock": 10, "price": 120, "notes": ""},
+      {"id": 36, "name": "Type C-C Complete Charger", "category": "Accessories", "unit": "Pc", "stock": 3, "price": 550, "notes": ""},
+      {"id": 37, "name": "P47 Wireless Headphones", "category": "Accessories", "unit": "Pc", "stock": 2, "price": 400, "notes": ""},
+      {"id": 38, "name": "Wireless Neckband Earphones", "category": "Accessories", "unit": "Pc", "stock": 2, "price": 300, "notes": ""},
+      {"id": 39, "name": "Eveready AA / AAA Batteries (Pack)", "category": "Tools & Hardware", "unit": "Box", "stock": 2, "price": 700, "notes": ""},
+      {"id": 40, "name": "AAA / AA Tocebal Pack", "category": "Tools & Hardware", "unit": "Pkt", "stock": 1, "price": 350, "notes": ""},
+      {"id": 41, "name": "Power Adaptor", "category": "Accessories", "unit": "Pc", "stock": 5, "price": 220, "notes": ""},
+      {"id": 42, "name": "Snake Light / LED Strip (Small)", "category": "Lighting", "unit": "Pc", "stock": 2, "price": 400, "notes": ""},
+      {"id": 43, "name": "Snake Light / LED Strip (Big)", "category": "Lighting", "unit": "Pc", "stock": 1, "price": 700, "notes": ""},
+      {"id": 44, "name": "B. Heater (Immersion Water Heater - Small)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 180, "notes": ""},
+      {"id": 45, "name": "B. Heater (Immersion Water Heater - Large)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 250, "notes": ""},
+      {"id": 46, "name": "G. Heater (Immersion Heater)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 220, "notes": ""},
+      {"id": 47, "name": "B-Extension Socket / Cable", "category": "Cables & Conduit", "unit": "Pc", "stock": 10, "price": 130, "notes": ""},
+      {"id": 48, "name": "Coil (Hotplate / Heater Coil)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 250, "notes": ""},
+      {"id": 49, "name": "MCB 20A / 6A / 16A (3 Pkts = 36 pcs)", "category": "Switchgear & Protection", "unit": "Pc", "stock": 36, "price": 200, "notes": ""},
+      {"id": 50, "name": "Liu Gel Superglue", "category": "Tools & Hardware", "unit": "Pkt", "stock": 2, "price": 200, "notes": ""},
+      {"id": 51, "name": "Bed Switch Extension", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 250, "notes": ""},
+      {"id": 52, "name": "Bed Switch", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 120, "notes": ""},
+      {"id": 53, "name": "9m Extension Cable clips", "category": "Cables & Conduit", "unit": "Pc", "stock": 10, "price": 70, "notes": ""},
+      {"id": 54, "name": "10m Extension Cable clips", "category": "Cables & Conduit", "unit": "Pc", "stock": 10, "price": 80, "notes": ""},
+      {"id": 55, "name": "12m Extension Cable clips", "category": "Cables & Conduit", "unit": "Pc", "stock": 9, "price": 90, "notes": ""},
+      {"id": 56, "name": "Junction Box (JB) - Big (1 Pkt = 12 pcs)", "category": "Cables & Conduit", "unit": "Pc", "stock": 12, "price": 60, "notes": ""},
+      {"id": 57, "name": "Junction Box (JB) - Small (1 Pkt = 12 pcs)", "category": "Cables & Conduit", "unit": "Pc", "stock": 12, "price": 40, "notes": ""},
+      {"id": 58, "name": "Sun Up (black tape)", "category": "Tools & Hardware", "unit": "Pc", "stock": 2, "price": 150, "notes": ""},
+      {"id": 59, "name": "Globe (black tape)", "category": "Tools & Hardware", "unit": "Pc", "stock": 3, "price": 300, "notes": ""},
+      {"id": 60, "name": "Kai Hong 13A Top Plug (1 Pkt)", "category": "Accessories", "unit": "Pc", "stock": 20, "price": 50, "notes": ""},
+      {"id": 61, "name": "KPL 13A Top Plug (1 Pkt = 20 pcs)", "category": "Accessories", "unit": "Pc", "stock": 20, "price": 100, "notes": ""},
+      {"id": 62, "name": "1-Gang Switch (2 Pkts = 20 pcs)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 13, "price": 80, "notes": ""},
+      {"id": 63, "name": "2-Gang Switch (2 Pkts = 20 pcs)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 18, "price": 120, "notes": ""},
+      {"id": 64, "name": "3-Gang Switch (1 Pkt = 10 pcs)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 10, "price": 160, "notes": ""},
+      {"id": 65, "name": "Single Switched Socket (2 Pkts = 20 pcs)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 11, "price": 200, "notes": ""},
+      {"id": 66, "name": "Twin Switched Socket (2 Pkts = 12 pcs)", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 11, "price": 300, "notes": ""},
+      {"id": 67, "name": "Ceiling Rose (1Pkt)", "category": "Cables & Conduit", "unit": "Pc", "stock": 10, "price": 180, "notes": ""},
+      {"id": 68, "name": "RK 4-Way Extension", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 280, "notes": ""},
+      {"id": 69, "name": "RK 5-Way Extension", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 350, "notes": ""},
+      {"id": 70, "name": "Astra Extension", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 320, "notes": ""},
+      {"id": 71, "name": "TV & Fridge Guard (Voltage Protector)", "category": "Switchgear & Protection", "unit": "Pc", "stock": 6, "price": 500, "notes": ""},
+      {"id": 72, "name": "Qgaz 6k6 burner", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 150, "notes": ""},
+      {"id": 73, "name": "Voltage Tester Screwdriver (Small)", "category": "Tools & Hardware", "unit": "Pkt", "stock": 1, "price": 750, "notes": ""},
+      {"id": 74, "name": "GR18 6kg Regulator", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 350, "notes": ""},
+      {"id": 75, "name": "Sungas 6kg burner", "category": "Sockets, Extensions & Heating", "unit": "Pc", "stock": 5, "price": 220, "notes": ""},
+      {"id": 76, "name": "63A Double Pole (DP) MCB / Isolator", "category": "Switchgear & Protection", "unit": "Pc", "stock": 4, "price": 350, "notes": ""},
+      {"id": 77, "name": "100A Double Pole (DP) MCB / Isolator", "category": "Switchgear & Protection", "unit": "Pc", "stock": 6, "price": 400, "notes": ""},
+      {"id": 78, "name": "32A Single Pole MCB", "category": "Switchgear & Protection", "unit": "Pc", "stock": 6, "price": 200, "notes": ""},
+      {"id": 79, "name": "10A Single Pole MCB", "category": "Switchgear & Protection", "unit": "Pc", "stock": 6, "price": 200, "notes": ""},
+      {"id": 80, "name": "Single Deep Pattress Box", "category": "Cables & Conduit", "unit": "Pc", "stock": 41, "price": 50, "notes": ""},
+      {"id": 81, "name": "Twin Deep Pattress Box", "category": "Cables & Conduit", "unit": "Pc", "stock": 29, "price": 60, "notes": ""},
+      {"id": 82, "name": "Single Switchbox (black)", "category": "Cables & Conduit", "unit": "Pc", "stock": 50, "price": 35, "notes": ""},
+      {"id": 83, "name": "Twin Switchbox (black)", "category": "Cables & Conduit", "unit": "Pc", "stock": 30, "price": 50, "notes": ""},
+      {"id": 84, "name": "20mm PVC Circular Boxes", "category": "Cables & Conduit", "unit": "Pc", "stock": 43, "price": 25, "notes": ""},
+      {"id": 85, "name": "20mm PVC Couplers", "category": "Cables & Conduit", "unit": "Pc", "stock": 96, "price": 5, "notes": ""},
+      {"id": 86, "name": "Twin Cutout Fuse", "category": "Switchgear & Protection", "unit": "Pc", "stock": 1, "price": 550, "notes": ""},
+      {"id": 87, "name": "DP-1709A intelligent bulbs (1 Pkt)", "category": "Lighting", "unit": "Pkt", "stock": 1, "price": 1300, "notes": ""},
+      {"id": 88, "name": "Concrete Climbers", "category": "Tools & Hardware", "unit": "Bundle", "stock": 1, "price": 4500, "notes": ""},
+      {"id": 89, "name": "Safety Belt", "category": "Tools & Hardware", "unit": "Bundle", "stock": 1, "price": 2000, "notes": ""},
+      {"id": 90, "name": "20mm Heavy Gauge (HG) PVC Conduit Pipe", "category": "Cables & Conduit", "unit": "Pc", "stock": 15, "price": 100, "notes": "100"},
+      {"id": 91, "name": "Mini Trunking (PVC)", "category": "Cables & Conduit", "unit": "Pc", "stock": 11, "price": 100, "notes": "100"}
+    ];
+
+    const CATEGORIES = [
+      "All",
+      "Cables & Conduit",
+      "Switchgear & Protection",
+      "Lighting",
+      "Sockets, Extensions & Heating",
+      "Tools & Hardware",
+      "Accessories"
+    ];
+
+    let activeCategory = "All";
+    const quote = new Map();
+
+    // Clipboard helper using execCommand fallback for reliable iFrame/mobile support
+    function fallbackCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+      } catch (_) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyTextValue(value, message) {
+      const toast = document.getElementById("checkoutToast");
+      const showMsg = () => {
+        if (toast) toast.textContent = message;
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(showMsg).catch(() => {
+          fallbackCopy(value);
+          showMsg();
+        });
+      } else {
+        fallbackCopy(value);
+        showMsg();
+      }
+    }
+
+    function copyPochi() {
+      copyTextValue("0115017299", "M-Pesa Pochi number 0115017299 copied.");
+    }
+
+    function getQuoteSummary() {
+      let count = 0;
+      let total = 0;
+      const entries = [];
+      for (const [id, qty] of quote.entries()) {
+        const item = INVENTORY.find((x) => x.id === id);
+        if (!item) continue;
+        const subtotal = item.price * qty;
+        count += qty;
+        total += subtotal;
+        entries.push({ item, qty, subtotal });
+      }
+      return { count, total, entries };
+    }
+
+    function copyCheckoutAmount() {
+      const { total } = getQuoteSummary();
+      copyTextValue(String(total), `Exact amount KES ${total.toLocaleString()} copied.`);
+    }
+
+    function openCheckoutModal() {
+      const { total, entries } = getQuoteSummary();
+      const basketEl = document.getElementById("checkoutBasket");
+      const totalEl = document.getElementById("checkoutTotalText");
+      const toastEl = document.getElementById("checkoutToast");
+      const modalEl = document.getElementById("checkoutModal");
+
+      if (toastEl) toastEl.textContent = "";
+
+      if (basketEl) {
+        if (entries.length === 0) {
+          basketEl.innerHTML = `<div style="color:var(--muted);">Your basket is empty. Add items from the inventory first.</div>`;
+        } else {
+          basketEl.innerHTML = entries
+            .map(
+              ({ item, qty, subtotal }) => `
+            <div class="basket-row">
+              <div><strong>${qty} &times; ${item.name}</strong> <span style="color:var(--muted);">(${item.unit} @ KES ${item.price.toLocaleString()})</span></div>
+              <strong>KES ${subtotal.toLocaleString()}</strong>
+            </div>
+          `
+            )
+            .join("");
+        }
+      }
+
+      if (totalEl) totalEl.textContent = `KES ${total.toLocaleString()}`;
+      if (modalEl) modalEl.classList.add("open");
+    }
+
+    function closeCheckoutModal() {
+      const modalEl = document.getElementById("checkoutModal");
+      if (modalEl) modalEl.classList.remove("open");
+    }
+
+    function sendOrderAndProofWhatsApp() {
+      const { total, entries } = getQuoteSummary();
+      if (entries.length === 0) {
+        openCheckoutModal();
+        return;
+      }
+      const codeInput = document.getElementById("mpesaCodeInput");
+      const code = (codeInput ? codeInput.value : "").trim().toUpperCase();
+      const lines = [
+        "Hello DANTECH ELECTRICALS (dantech.co.ke), Order & M-Pesa Proof:",
+        ...entries.map(
+          ({ item, qty, subtotal }) =>
+            `- ${qty} x ${item.name} (${item.unit}) @ KES ${item.price} = KES ${subtotal}`
+        ),
+        `Exact Total: KES ${total.toLocaleString()}`,
+        "M-Pesa Pochi la Biashara: 0115017299",
+        `M-Pesa Transaction Code: ${code || "Pending / Attached screenshot"}`
+      ];
+      const url = "https://wa.me/254115017299?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    }
+
+    function renderChips() {
+      const chipsEl = document.getElementById("categoryChips");
+      if (!chipsEl) return;
+
+      chipsEl.innerHTML = CATEGORIES.map(
+        (cat) =>
+          `<button class="chip ${cat === activeCategory ? "active" : ""}" type="button" data-cat="${cat}">${cat}</button>`
+      ).join("");
+
+      chipsEl.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCategory = btn.dataset.cat || "All";
+          renderChips();
+          renderCatalog();
+        });
+      });
+    }
+
+    function stockBadge(stock) {
+      if (stock <= 0) return `<span class="stock-pill out-stock">Out of stock</span>`;
+      if (stock <= 5) return `<span class="stock-pill low-stock">Low: ${stock}</span>`;
+      return `<span class="stock-pill in-stock">In stock: ${stock}</span>`;
+    }
+
+    function renderCatalog() {
+      const gridEl = document.getElementById("catalogGrid");
+      if (!gridEl) return;
+
+      const searchEl = document.getElementById("searchInput");
+      const sortEl = document.getElementById("sortSelect");
+
+      const q = (searchEl ? searchEl.value : "").trim().toLowerCase();
+      const sort = sortEl ? sortEl.value : "id";
+
+      const list = INVENTORY.filter((item) => {
+        if (activeCategory !== "All" && item.category !== activeCategory) return false;
+        if (
+          q &&
+          !item.name.toLowerCase().includes(q) &&
+          !item.category.toLowerCase().includes(q) &&
+          !(item.notes || "").toLowerCase().includes(q)
+        ) {
+          return false;
+        }
+        return true;
+      });
+
+      if (sort === "price-asc") list.sort((a, b) => a.price - b.price);
+      else if (sort === "price-desc") list.sort((a, b) => b.price - a.price);
+      else if (sort === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+      else list.sort((a, b) => a.id - b.id);
+
+      if (list.length === 0) {
+        gridEl.innerHTML = `<div class="empty-state">No items match your search or filter. Try clearing the search box or switching categories.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = list
+        .map((item) => {
+          const currentQty = quote.get(item.id) || 1;
+          return `
+            <article class="item-card">
+              <div>
+                <div class="item-top">
+                  <span class="item-cat">#${item.id} &bull; ${item.category}</span>
+                </div>
+                <div class="item-name" style="margin-top:6px;">${item.name}</div>
+                <div class="item-meta">Unit: ${item.unit}${item.notes ? " &bull; " + item.notes : ""}</div>
+              </div>
+              <div class="price-row">
+                <div class="price">KES ${item.price.toLocaleString()} <span style="font-size:11px;font-weight:600;color:var(--muted);">/ ${item.unit}</span></div>
+                <div class="qty-box">
+                  <input type="number" min="1" value="${currentQty}" id="qty-${item.id}" aria-label="Quantity for ${item.name}" />
+                  <button class="btn btn-navy" style="padding:6px 10px;font-size:12px;" type="button" onclick="addToQuote(${item.id})">Add</button>
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function addToQuote(id) {
+      const inp = document.getElementById(`qty-${id}`);
+      const qty = Math.max(1, parseInt(inp ? inp.value : "1", 10) || 1);
+      quote.set(id, (quote.get(id) || 0) + qty);
+      updateQuoteBar();
+    }
+
+    function clearQuote() {
+      quote.clear();
+      updateQuoteBar();
+    }
+
+    function updateQuoteBar() {
+      const { count, total } = getQuoteSummary();
+      const countEl = document.getElementById("quoteCount");
+      const totalEl = document.getElementById("quoteTotal");
+
+      if (countEl) countEl.textContent = count;
+      if (totalEl) totalEl.textContent = total.toLocaleString();
+    }
+
+    function sendWhatsAppQuote() {
+      openCheckoutModal();
+    }
+
+    // Role-based Service & Shop Dashboard helpers
+    function selectRole(role, shouldScroll) {
+      const validRoles = ["buy", "repair", "wiring", "bulk"];
+      const targetRole = validRoles.includes(role) ? role : "buy";
+
+      document.querySelectorAll(".role-card").forEach((card) => {
+        card.classList.toggle("active", card.dataset.roleCard === targetRole);
+      });
+
+      document.querySelectorAll(".nav-pill").forEach((pill) => {
+        pill.classList.toggle("active", pill.dataset.roleTarget === targetRole);
+      });
+
+      validRoles.forEach((r) => {
+        const panel = document.getElementById(`role-panel-${r}`);
+        if (panel) panel.classList.toggle("active", r === targetRole);
+      });
+
+      if (shouldScroll) {
+        const dashboard = document.getElementById("roleDashboard");
+        if (dashboard && dashboard.scrollIntoView) {
+          dashboard.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }
+    }
+
+    function scrollToCatalog() {
+      const gridEl = document.getElementById("catalogGrid");
+      if (gridEl && gridEl.scrollIntoView) {
+        gridEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function jumpToCatalog(category) {
+      activeCategory = CATEGORIES.includes(category) ? category : "All";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = "";
+      renderChips();
+      renderCatalog();
+      scrollToCatalog();
+    }
+
+    function jumpToBulkSearch(keyword) {
+      activeCategory = "All";
+      const searchEl = document.getElementById("searchInput");
+      if (searchEl) searchEl.value = keyword || "";
+      renderChips();
+      renderCatalog();
+      scrollToCatalog();
+    }
+
+    function sendRepairWhatsApp() {
+      const issueEl = document.getElementById("repairIssue");
+      const urgencyEl = document.getElementById("repairUrgency");
+      const locationEl = document.getElementById("repairLocation");
+      const contactEl = document.getElementById("repairContact");
+      const notesEl = document.getElementById("repairNotes");
+      const toastEl = document.getElementById("repairToast");
+
+      const lines = [
+        "Hello DANTECH ELECTRICALS (dantech.co.ke) — Repair & Fault Finding Request:",
+        `Issue: ${issueEl ? issueEl.value : "Electrical Fault"}`,
+        `Urgency: ${urgencyEl ? urgencyEl.value : "Urgent (Today)"}`,
+        `Location: ${(locationEl && locationEl.value.trim()) || "To be confirmed"}`,
+        `Contact: ${(contactEl && contactEl.value.trim()) || "To be confirmed"}`,
+        `Details: ${(notesEl && notesEl.value.trim()) || "None provided"}`
+      ];
+
+      if (toastEl) toastEl.textContent = "Opening WhatsApp with your repair request...";
+      const url = "https://wa.me/254115017299?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    }
+
+    function sendWiringWhatsApp() {
+      const typeEl = document.getElementById("wiringType");
+      const sizeEl = document.getElementById("wiringSize");
+      const locationEl = document.getElementById("wiringLocation");
+      const contactEl = document.getElementById("wiringContact");
+      const notesEl = document.getElementById("wiringNotes");
+      const toastEl = document.getElementById("wiringToast");
+
+      const lines = [
+        "Hello DANTECH ELECTRICALS (dantech.co.ke) — New Wiring & Installation Request:",
+        `Project Type: ${typeEl ? typeEl.value : "New Wiring"}`,
+        `Estimated Size: ${(sizeEl && sizeEl.value.trim()) || "To be assessed"}`,
+        `Location: ${(locationEl && locationEl.value.trim()) || "To be confirmed"}`,
+        `Contact: ${(contactEl && contactEl.value.trim()) || "To be confirmed"}`,
+        `Notes / Materials: ${(notesEl && notesEl.value.trim()) || "None provided"}`
+      ];
+
+      if (toastEl) toastEl.textContent = "Opening WhatsApp with your wiring request...";
+      const url = "https://wa.me/254115017299?text=" + encodeURIComponent(lines.join("\n"));
+      window.open(url, "_blank", "noopener");
+    }
+
+    function initEvents() {
+      const checkoutModal = document.getElementById("checkoutModal");
+      if (checkoutModal) {
+        checkoutModal.addEventListener("click", (e) => {
+          if (e.target && e.target.id === "checkoutModal") closeCheckoutModal();
+        });
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeCheckoutModal();
+      });
+
+      const searchEl = document.getElementById("searchInput");
+      const sortEl = document.getElementById("sortSelect");
+
+      if (searchEl) searchEl.addEventListener("input", renderCatalog);
+      if (sortEl) sortEl.addEventListener("change", renderCatalog);
+    }
+
+    function bootApp() {
+      initEvents();
+      renderChips();
+      renderCatalog();
+      updateQuoteBar();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", bootApp, { once: true });
+    } else {
+      bootApp();
+    }
+  </script>
+</body>
+</html>
